@@ -38,3 +38,7 @@ Materiales del 3er año de la Licenciatura en Ciencias de la Computación (FAMAF
     ├── redes23lab2g16/       # Lab 2
     └── redes23lab3g16/       # Lab 3 (original/modificado/diseño)
 ```
+
+## Cuadernos
+
+Las materias con apuntes manuscritos tienen una carpeta `cuaderno/` con el cuaderno de OneNote exportado a PDF, un archivo por sección (teórico, prácticos, parciales, etc.): `lab-arquitectura`, `lab-base-de-datos`, `lab-discreta` y `lab-ingenieria`.
