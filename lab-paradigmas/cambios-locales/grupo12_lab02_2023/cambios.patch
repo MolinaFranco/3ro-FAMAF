@@ -1,0 +1,25 @@
+diff --git a/README.MD b/README.MD
+index c330f54..b937cfd 100644
+--- a/README.MD
++++ b/README.MD
+@@ -28,4 +28,7 @@ En esta implementación seguimos la especificación a pie de letra dada por la c
+ En esta segunda implementación lo que hicimos fue hacer a las entidades nombradas subclase de NamedEntity, dichas subclases son de la forma Persona, Compania, País, etc. Luego tuvimos otra jerarquía como el enunciado especifica que son subclases de Subject de la forma de Cultura, Política, Deportes, etc. ¿Cómo hicimos la unión entre ambos conjuntos de clases? Simplemente hicimos que las entidades nombradas tengan un campo que representa la categoría asociada, luego si la entidad nombrada es Person y su subject es Politics, estamos hablando de una Persona relacionada a la categoría Política. El principal y fundamental beneficio de esto es la flexibilidad y mantenibilidad del código, porque podemos representar las relaciones fácilmente sin mucho código extra, a su vez también obtuvimos ciertos beneficios de eficiencia dado que cada clase de categoría tiene las entidades nombradas asociadas a dicha categoría y los artículos tienen el listado de categorías presentes en dicho artículo, haciendo que ciertas operaciones sean poco costosas.
+ 
+ ## Conclusion:
+-En conclusión respecto al laboratorio, estuvo interesante el hecho de implementar los parser y el request de HTTP, aunque tal vez faltó aprovecharse del modelo código-datos que los objetos proveen, dado que por ejemplo los parser fueron trivialmente implementados como una función que tranquilamente pudo haber sido estática y no haber necesitado de objetos, hubiese estado bueno de que fuera muy útil implementarlo de algún modo que involucre datos y métodos en un solo objeto. Por otro lado, lo que si no nos pareció muy bien fue la especificación dada para la categorización de entidades nombradas, solo porque el objetivo sea implementar la herencia múltiple en Java no parece muy buena idea hacerla de una manera tan forzada que tiene demasiadas desventajas en nuestra opinión. Exceptuando esta última parte, el resto del laboratorio estuvo bastante bueno y sirvió para tener una buena idea del paradigma orientado a objetos y de Java.
+\ No newline at end of file
++En conclusión respecto al laboratorio, estuvo interesante el hecho de implementar los parser y el request de HTTP, aunque tal vez faltó aprovecharse del modelo código-datos que los objetos proveen, dado que por ejemplo los parser fueron trivialmente implementados como una función que tranquilamente pudo haber sido estática y no haber necesitado de objetos, hubiese estado bueno de que fuera muy útil implementarlo de algún modo que involucre datos y métodos en un solo objeto. Por otro lado, lo que si no nos pareció muy bien fue la especificación dada para la categorización de entidades nombradas, solo porque el objetivo sea implementar la herencia múltiple en Java no parece muy buena idea hacerla de una manera tan forzada que tiene demasiadas desventajas en nuestra opinión. Exceptuando esta última parte, el resto del laboratorio estuvo bastante bueno y sirvió para tener una buena idea del paradigma orientado a objetos y de Java.
++
++## How to run it
++javac -cp src src/FeedReaderMain.java && java -cp src:lib/org-json.jar src/FeedReaderMain.java
+\ No newline at end of file
+diff --git a/src/namedEntity/clasificacion/tema/deportes/Futbol.java b/src/namedEntity/clasificacion/tema/deportes/Futbol.java
+index db43fa7..4ddc703 100644
+--- a/src/namedEntity/clasificacion/tema/deportes/Futbol.java
++++ b/src/namedEntity/clasificacion/tema/deportes/Futbol.java
+@@ -2,5 +2,4 @@ package namedEntity.clasificacion.tema.deportes;
+ 
+ public interface Futbol extends Deportes {
+     public String getfutbol();
+-    
+ }

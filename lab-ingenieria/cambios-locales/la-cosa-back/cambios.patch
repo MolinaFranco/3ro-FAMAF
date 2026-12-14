@@ -1,0 +1,13 @@
+diff --git a/app/models/populate_cards.py b/app/models/populate_cards.py
+index 4859e60..5ae2f2f 100644
+--- a/app/models/populate_cards.py
++++ b/app/models/populate_cards.py
+@@ -20,7 +20,7 @@ cardsJSON = [
+     },
+     {
+         'name' : 'Infectado',
+-        'amounts' : [8,0,2,2,1,2,2,3],
++        'amounts' : [800,0,2,2,1,2,2,3],
+         'type' : 'ALEJATE',
+         'sub_type' : 'CONTAGIO',
+         'need_target': False,

@@ -1,0 +1,43 @@
+From 7c3cb8ead61021d5b3fc54b124868fc99f066a84 Mon Sep 17 00:00:00 2001
+From: MolinaFranco <franco13mm@gmail.com>
+Date: Fri, 23 Jun 2023 09:37:27 -0300
+Subject: [PATCH 3/3] news2
+
+---
+ src/main/java/FeedReaderMain.java | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/src/main/java/FeedReaderMain.java b/src/main/java/FeedReaderMain.java
+index 63f6c64..3b64201 100644
+--- a/src/main/java/FeedReaderMain.java
++++ b/src/main/java/FeedReaderMain.java
+@@ -144,6 +144,7 @@ public class FeedReaderMain {
+                  */
+ 
+                 //vemos de obtener los articulos y por cada uno calcular sus EN
++                //new
+                 //para q el inter no se queje
+                 final Heuristic finalHeuristic = h;
+                 JavaRDD<Article> articlesRDD = feedsRDD.flatMap(feed -> feed.getArticleList().iterator()).map(article -> {
+@@ -151,13 +152,14 @@ public class FeedReaderMain {
+                     return article;
+                 });
+ 
+-                // Cacheamos el RDD hasta el momento
++                //Cacheamos el RDD hasta el momento
+                 articlesRDD = articlesRDD.cache();
+-                // imprimimos cada articulo de una manera linda. Y de una forma clean con forEach y funciones lambda.
+-                // Pretty print de los articulos
++                //imprimimos cada articulo de una manera linda. Y de una forma clean con forEach y funciones lambda.
++                //Pretty print de los articulos
+                 articlesRDD.collect().forEach(Article::prettyPrint);
+ 
+-                // Pedir la palabra al StdIn.
++                //Pedir la palabra al StdIn.
++                //new
+                 System.out.println("Ingrese la entidad que desea buscar: ");
+                 Scanner scanner = new Scanner(System.in);
+                 String word = scanner.nextLine();
+-- 
+2.34.1
+

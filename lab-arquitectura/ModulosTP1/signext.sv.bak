@@ -1,0 +1,14 @@
+module signext(input logic[31:0] a, 
+					output logic[63:0] y);
+always_comb 
+	casez (a[31:24])
+		// LDUR
+		11'b111_1100_0010 : y = a[20:12];
+		// STUR
+		11'b101_1010_0000 : y = a[20:12];
+		// CBZ
+      11'b101_1010_0??? : y = a[23:5];
+		default : y = 0;
+  endcase
+
+endmodule 	

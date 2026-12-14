@@ -1,0 +1,52 @@
+diff --git a/p/p.java b/p/p.java
+new file mode 100644
+index 0000000..8f8f5be
+--- /dev/null
++++ b/p/p.java
+@@ -0,0 +1,35 @@
++public class p {
++    int ID;
++    public p (int ID){
++        this.ID = ID;
++    }
++}
++
++public interface gun {
++    public shot();
++}
++
++public class persona{
++    String name;
++    String nacionality;
++    public persona(String name, String nacionality){
++        this.name = name;
++        this. nacionality = nacionality;
++    }
++}
++
++abstract class saltar{
++    public calculate_meters(){
++        return "10 meters";
++    }
++}
++
++public class Soldado extends persona implements gun{
++    int munition = 10;
++    public Soldado(String name, String nacionality){
++        super(name, nacionality);
++    }
++    public shot(){
++        munition -= 1;
++    }
++}
+\ No newline at end of file
+diff --git a/src/namedEntity/clasificacion/tema/deportes/Futbol.java b/src/namedEntity/clasificacion/tema/deportes/Futbol.java
+index db43fa7..4ddc703 100644
+--- a/src/namedEntity/clasificacion/tema/deportes/Futbol.java
++++ b/src/namedEntity/clasificacion/tema/deportes/Futbol.java
+@@ -2,5 +2,4 @@ package namedEntity.clasificacion.tema.deportes;
+ 
+ public interface Futbol extends Deportes {
+     public String getfutbol();
+-    
+ }

@@ -1,0 +1,51 @@
+From 517f6a866ac37f8c3e83c42a18365df7a0eec9a9 Mon Sep 17 00:00:00 2001
+From: MolinaFranco <franco13mm@gmail.com>
+Date: Fri, 23 Jun 2023 09:25:06 -0300
+Subject: [PATCH 2/3] news
+
+---
+ src/main/java/FeedReaderMain.java | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/src/main/java/FeedReaderMain.java b/src/main/java/FeedReaderMain.java
+index 7db6564..63f6c64 100644
+--- a/src/main/java/FeedReaderMain.java
++++ b/src/main/java/FeedReaderMain.java
+@@ -93,6 +93,7 @@ public class FeedReaderMain {
+     public static void main(String[] args) {
+         System.out.println("************* FeedReader version 1.0 *************");
+ 
++        //new
+         //inicializacion de Spark en base a ChatGPT y documentación:
+         SparkConf conf = new SparkConf().setAppName("feed_reader").setMaster("local");
+         JavaSparkContext sparkContext = new JavaSparkContext(conf);
+@@ -122,13 +123,17 @@ public class FeedReaderMain {
+             SubscriptionParser parser = new SubscriptionParser(Path.of("config/subscriptions.json"));
+             List<SingleSubscription> subscriptions = parser.parse();
+ 
+-            // pasamos la lista de subcripsiones a spark usando parallelize
++            //new
++            // pasamos la lista de subcripsiones a spark usando parallelize 
+             JavaRDD<SingleSubscription> subscriptionJavaRDD = sparkContext.parallelize(subscriptions);
+ 
++
++            //new
+             // obtenemos los feeds, de manera distribuida:
+             JavaRDD<Feed> feedsRDD = subscriptionJavaRDD.flatMap(s -> FeedReaderMain.getFeeds(s).iterator());
+ 
+             if (args.length == 0) {
++                //new
+                 // LLamar al prettyPrint del Feed para ver los articulos del feed en forma legible y amigable para el usuario
+                 for (Feed feed : feedsRDD.collect())
+                     feed.prettyPrint();
+@@ -139,6 +144,7 @@ public class FeedReaderMain {
+                  */
+ 
+                 //vemos de obtener los articulos y por cada uno calcular sus EN
++                //para q el inter no se queje
+                 final Heuristic finalHeuristic = h;
+                 JavaRDD<Article> articlesRDD = feedsRDD.flatMap(feed -> feed.getArticleList().iterator()).map(article -> {
+                     article.computeNamedEntities(finalHeuristic);
+-- 
+2.34.1
+

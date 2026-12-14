@@ -1,0 +1,111 @@
+diff --git a/practice_graphs/Harkon.txt b/practice_graphs/Harkon.txt
+old mode 100755
+new mode 100644
+diff --git a/practice_graphs/largecomplex4.txt b/practice_graphs/largecomplex4.txt
+old mode 100755
+new mode 100644
+diff --git a/src/APIG23.c b/src/APIG23.c
+index c503616..c40ec08 100644
+--- a/src/APIG23.c
++++ b/src/APIG23.c
+@@ -45,7 +45,6 @@ Grafo ConstruirGrafo()
+     char *result = fgets(buf, MAX_LINE_CHARS, stdin);
+     if (result == NULL)
+     {
+-        printf("Error leyendo linea del archivo del grafo.\n");
+         return NULL;
+     }
+     while (buf[0] == 'c')
+@@ -53,7 +52,6 @@ Grafo ConstruirGrafo()
+         result = fgets(buf, MAX_LINE_CHARS, stdin);
+         if (result == NULL)
+         {
+-            printf("Error leyendo linea del archivo del grafo.\n");
+             return NULL;
+         }
+     }
+@@ -63,15 +61,12 @@ Grafo ConstruirGrafo()
+     u32 res = sscanf(buf, "p edge %u %u", &vertexs_count, &edges_count);
+     if (res != 2)
+     {
+-        printf("Error leyendo linea del archivo del grafo. Format invalido.\n");
+         return NULL;
+     }
+-    printf("Vertices: %d, Lados: %d\n", vertexs_count, edges_count);
+ 
+     // Requerimos almenos 2 vertices y un lado
+     if (vertexs_count < 2 || edges_count < 1)
+     {
+-        printf("No puede haber menos de 2 vertices o ninguna arista.\n");
+         return NULL;
+     }
+ 
+@@ -82,13 +77,11 @@ Grafo ConstruirGrafo()
+     graph->vertex_list = calloc(vertexs_count, sizeof(ArrayList));
+     if (graph->vertex_list == NULL)
+     {
+-        printf("Error pidiendo memoria para el grafo.\n");
+         return NULL;
+     }
+     ArrayList edges = ArrayList_with_capacity(sizeof(struct Edge), edges_count);
+     if (edges == NULL)
+     {
+-        printf("Error pidiendo memoria para el grafo.\n");
+         return NULL;
+     }
+     VertexAVLTree vertex_tree = NULL;
+@@ -98,14 +91,12 @@ Grafo ConstruirGrafo()
+         res = fscanf(stdin, "e %d %d\n", &edge.vertex1, &edge.vertex2);
+         if (res != 2)
+         {
+-            printf("Error leyendo linea del archivo del grafo. Format invalido.\n");
+             return NULL;
+         }
+         ArrayList_addItem(edges, &edge);
+         vertex_tree = VertexAVLTree_insert(VertexAVLTree_insert(vertex_tree, edge.vertex1, 0), edge.vertex2, 0);
+     }
+ 
+-    printf("LONGITUD EDGES %d\n", ArrayList_getLength(edges));
+     struct Graph_Tree_Iterator_Helper helper;
+     helper.index = 0;
+     helper.names = graph->vertexs_names;
+@@ -144,7 +135,6 @@ Grafo ConstruirGrafo()
+     }
+     graph->delta = delta;
+ 
+-    printf("Delta del grafo: %u\n", delta);
+ 
+     // Complejidad O(2M(Log N) + N + 2M(Log N) + N) = O (4M(Log N) + 2N) = Aprox O(M(Log N) + N)
+     // TODO! FALTA LIBERAR MEMORIA.
+diff --git a/src/ArrayList.c b/src/ArrayList.c
+index 0ba5d3b..0746ba9 100644
+--- a/src/ArrayList.c
++++ b/src/ArrayList.c
+@@ -15,7 +15,6 @@ ArrayList ArrayList_build(u32 elem_size, u32 initial_capacity)
+ {
+     if (elem_size == 0)
+     {
+-        printf("Tamaño de elemento invalido.");
+         exit(1);
+     }
+     ArrayList AL = malloc(sizeof(struct ArrayList_S));
+@@ -56,7 +55,6 @@ void *ArrayList_getItem(ArrayList AL, u32 index)
+ {
+     if (index >= AL->length)
+     {
+-        printf("Error: Index fuera de rango.");
+         exit(1);
+     }
+     char *base = AL->items; // Cast necesario para que el compilador sume los bytes correctamente.
+diff --git a/src/main.c b/src/main.c
+index c82fdb0..21ec3c8 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -4,6 +4,7 @@
+ int main(int argc, char const *argv[])
+ {
+     Grafo graph = ConstruirGrafo();
++    printf("Delta %u\n", Delta(graph));
+     if(graph == NULL) {
+         printf("Error creando grafo!\n");
+     }

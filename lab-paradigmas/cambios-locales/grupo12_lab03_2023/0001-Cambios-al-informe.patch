@@ -1,0 +1,145 @@
+From 9b8770ea03538e50d3d66379a2a22cc4a032cfb7 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Tom=C3=A1s=20Ponce=20Gessi?= <tomaspgwk@gmail.com>
+Date: Sat, 17 Jun 2023 23:09:07 -0300
+Subject: [PATCH 1/3] Cambios al informe
+
+---
+ .idea/workspace.xml               | 42 ++++++++++++++++---------------
+ README.MD                         | 25 ++++++++++++++----
+ src/main/java/FeedReaderMain.java |  5 ++--
+ 3 files changed, 44 insertions(+), 28 deletions(-)
+
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+index a6b8e5b..b75e2f5 100644
+--- a/.idea/workspace.xml
++++ b/.idea/workspace.xml
+@@ -6,7 +6,7 @@
+   <component name="ChangeListManager">
+     <list default="true" id="acfba1ee-7d4f-4eaf-b755-6dc014018d60" name="Changes" comment="">
+       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/README.MD" beforeDir="false" afterPath="$PROJECT_DIR$/README.MD" afterDir="false" />
+       <change beforePath="$PROJECT_DIR$/src/main/java/FeedReaderMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/FeedReaderMain.java" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+@@ -44,26 +44,26 @@
+     <option name="hideEmptyMiddlePackages" value="true" />
+     <option name="showLibraryContents" value="true" />
+   </component>
+-  <component name="PropertiesComponent"><![CDATA[{
+-  "keyToString": {
+-    "RunOnceActivity.OpenProjectViewOnStart": "true",
+-    "RunOnceActivity.ShowReadmeOnStart": "true",
+-    "WebServerToolWindowFactoryState": "false",
+-    "git-widget-placeholder": "master",
+-    "jdk.selected.JAVA_MODULE": "azul-17",
+-    "last_opened_file_path": "/home/wdazsh/Documents/Paradigmas/lab3/lib",
+-    "node.js.detected.package.eslint": "true",
+-    "node.js.detected.package.tslint": "true",
+-    "node.js.selected.package.eslint": "(autodetect)",
+-    "node.js.selected.package.tslint": "(autodetect)",
+-    "nodejs_package_manager_path": "npm",
+-    "project.structure.last.edited": "Project",
+-    "project.structure.proportion": "0.15",
+-    "project.structure.side.proportion": "0.2",
+-    "settings.editor.selected.configurable": "preferences.keymap",
+-    "vue.rearranger.settings.migration": "true"
++  <component name="PropertiesComponent">{
++  &quot;keyToString&quot;: {
++    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
++    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
++    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
++    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
++    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;azul-17&quot;,
++    &quot;last_opened_file_path&quot;: &quot;/home/wdazsh/Documents/Paradigmas/lab3/lib&quot;,
++    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
++    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
++    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
++    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
++    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
++    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
++    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
++    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
++    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
++    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+   }
+-}]]></component>
++}</component>
+   <component name="RecentsManager">
+     <key name="CopyFile.RECENT_KEYS">
+       <recent name="$PROJECT_DIR$/lib" />
+@@ -123,6 +123,8 @@
+       <workItem from="1684096618951" duration="730000" />
+       <workItem from="1684097358033" duration="142000" />
+       <workItem from="1684111868238" duration="1792000" />
++      <workItem from="1687049955960" duration="11000" />
++      <workItem from="1687052684163" duration="1416000" />
+     </task>
+     <servers />
+   </component>
+diff --git a/README.MD b/README.MD
+index bacfa75..32359ca 100644
+--- a/README.MD
++++ b/README.MD
+@@ -1,13 +1,28 @@
+-## Laboratorio 3: Programación asistida para Frameworks sobre Cálculo (PARTE 2)
++## Laboratorio 3: Programación distribuida en Spark (Parte 2)
+ - Victoria Lopez
+ - Franco Molina
+-- Tomas Ponce Gessi 
++- Tomás Ponce Gessi
+ 
+ 
+ ## Eleccion 
+ 
+-Basandonos en las tres versiones de las soluciones individuales de la primera parte del laboratorio, elegimos la que para nosotros era la mas compacta,  si bien todas son muy similares elegimos la que se basaba en chatgpt en español  y fue la que usamos para implementar la segunda parte del laboratorio.
++Basandonos en las tres versiones de las soluciones individuales de la primera parte del laboratorio, elegimos la que para nosotros era la mas compacta,  si bien todas son muy similares elegimos la que se basaba en ChatGPT en Español (correspondiente a Franco) y fue la que usamos para implementar la segunda parte del laboratorio.
+ 
+-## Funcionalidad 
++En cuanto a las consultas a la IA, estas no fueron necesarias. Por un lado para el Makefile utilizamos la linea de comando que el IDE que utilizamos usaba para ejecutar el proyecto, donde colocamos las dependencias en la carpeta lib del proyecto y por eso pesa 250MB el lab, pero es por comodidad :D
+ 
+-Para recuperar los documentos que contengan la palabra Google lo que hicimos fue  un índice invertido para mejorar la eficiencia de las búsquedas en un conjunto de datos al crear una estructura que mapea  palabras claves a los documentos que las contienen. En lugar de buscar en todos los documentos para encontrar aquellos que coinciden con un término específico, el índice invertido permite acceder directamente a los documentos relevantes. Esto mejora significativamente el rendimiento de las búsquedas, especialmente en grandes volúmenes de datos.Luego filtramos los articulos que contienen dicha palabra, imprimimos la entidad de cada articulo que contienen esa palabra y  los nombres de las entidades nombradas en los artículos filtrados.Finalmente  ordenamos los articulos por la frecuencia de las entidades nombradas e imprimimos los articulos y la informacion relacionada.
+\ No newline at end of file
++Para la implementación tampoco fueron necesarias consultas a ChatGPT, particularmente porque las funciones que utilizamos son practicamente descriptivas por su nombre y el IDE extrae de las dependencias las funciones disponibles para cada clase. Digamos que la programación fue asisitada por el IDE mas que por ChatGPT.
++
++## Implementación 
++
++Para recuperar los documentos que contengan la palabra Google lo que hicimos fue un índice invertido de entidad nombrada a articulo para el cual posteriormente buscamos aquellos articulos cuya entidad nombrada se corresponda con la entidad nombrada que se quiere buscar (la cual solicitamos por el Standard Input)
++
++Con dichos articulos, los ordenamos por la frecuencia de la entidad nombrada buscada e imprimos por pantalla los titulos de dichos articulos junto a las ocurrencias de la entidad.
++Cabe aclarar que todos los calculos pesados fueron realizados sobre los RDD de Spark, lo cual hace que el programa escale horizontalmente a otras maquinas gracias a la capacidad de distribución de calculo de Spark.
++
++__Aclaración:__ Algo que lamentablemente no pudimos resolver (y eso que probamos varias alternativas) es lograr que no se muestren los logs de ejecucion de Spark, setear el LogLevel del SparkContext y de Log4J en ERROR por ejemplo no funciono y se siguen mostrando los logs Info en adelante.
++
++## Conclusiones generales:
++
++Principalmente, Spark esta muy bueno, con un poco de analisis del problema y pensando la estructura de lo que se quiere obtener es muy sencillo distribuir el calculo complejo y aumentar la velocidad de procesamiento por grandes magnitudes. De esto quedo bastante claro cuando hicimos el indice invertido, dado que si bien no hay tantas entidades nombradas en nuestro laboratorio se aprecia el hecho de que si hubiesen del orden de millones entonces distribuir el calculo hace que se pueda resolver el problema en un tiempo bastante razonable.
++
++ 
+\ No newline at end of file
+diff --git a/src/main/java/FeedReaderMain.java b/src/main/java/FeedReaderMain.java
+index 928cc0d..7db6564 100644
+--- a/src/main/java/FeedReaderMain.java
++++ b/src/main/java/FeedReaderMain.java
+@@ -152,8 +152,7 @@ public class FeedReaderMain {
+                 articlesRDD.collect().forEach(Article::prettyPrint);
+ 
+                 // Pedir la palabra al StdIn.
+-                // String word = "Google";
+-                System.out.println("Ingrese la entidad que desea analizar: ");
++                System.out.println("Ingrese la entidad que desea buscar: ");
+                 Scanner scanner = new Scanner(System.in);
+                 String word = scanner.nextLine();
+                 scanner.close();
+@@ -168,7 +167,7 @@ public class FeedReaderMain {
+                 List<Tuple2<Article, NamedEntity>> articles = articlesWithWord.collect();
+                 System.out.printf("Articulos con ocurrencias exactas de %s:%n", word);
+                 articles.forEach(pair -> {
+-                    System.out.printf("Article: %s%nWord Count: %d %n%n", pair._1().getTitle(), pair._2().getFrequency());
++                    System.out.printf("Article: %s%nEntity Count: %d %n%n", pair._1().getTitle(), pair._2().getFrequency());
+                 });
+             }
+         } else {
+-- 
+2.34.1
+

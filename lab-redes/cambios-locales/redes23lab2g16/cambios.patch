@@ -1,0 +1,36 @@
+diff --git a/command.py b/command.py
+index 7b16395..a1e415b 100644
+--- a/command.py
++++ b/command.py
+@@ -9,6 +9,7 @@ class CommandType(Enum):
+     GET_METADATA = "get_metadata"
+     GET_SLICE = "get_slice"
+     QUIT = "quit"
++    NUEVOCOMANDO = "nuevo"
+ 
+ 
+ class CommandResult(object):
+@@ -46,6 +47,8 @@ class CommandExecutor(object):
+             return self.handle_get_slice()
+         if self.command == CommandType.QUIT:
+             return self.handle_quit()
++        if self.command == CommandType.NUEVOCOMANDO:
++            return self.handle_nuevo_comando()
+         return CommandResult(StatusCode.INTERNAL_ERROR)
+ 
+     def handle_get_list(self) -> CommandResult:
+@@ -65,6 +68,14 @@ class CommandExecutor(object):
+ 
+         size = os.path.getsize(filename)
+         return CommandResult(StatusCode.CODE_OK, f"{size}")
++    
++    def handle_nuevo_comando(self) -> CommandResult:
++        if len(self.args) != 1:
++            return CommandResult(StatusCode.INVALID_ARGUMENTS)
++
++        name = self.args[0]
++
++        return CommandResult(StatusCode.CODE_OK, f"{size}")
+ 
+     def handle_get_slice(self) -> CommandResult:
+         if len(self.args) != 3:
